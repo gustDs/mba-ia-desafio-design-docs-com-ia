@@ -56,6 +56,12 @@ A reunião não desceu a todos os detalhes necessários para codificar. As defin
 | DEF-07 | Lote inicial de 10 eventos por ciclo, processados em sequência | "Batch pequeno" ([09:08] Diego) e ordem de criação ([09:12] Diego) |
 | DEF-08 | `customerId` enviado no body do cadastro e na query da listagem | Body ou path, não JWT ([09:32] Larissa); mesmo padrão de `src/modules/orders/order.schemas.ts` |
 | DEF-09 | A secret só é devolvida na criação e na rotação, nunca na listagem | Secret devolvida na criação ([09:31] Marcos) |
+| DEF-10 | Remover um webhook apaga também seus eventos pendentes, o histórico e os registros de DLQ | Remoção de webhook ([09:33] Bruno) |
+| DEF-11 | Desativar um webhook impede novos eventos, mas não cancela os que já estão na outbox | Filtro aplicado na inserção ([09:34] Bruno) |
+| DEF-12 | Cada registro da DLQ só pode ser reprocessado uma vez e permanece na tabela depois disso | DLQ como evidência para debug e reprocessamento ([09:18] Diego) |
+| DEF-13 | O limite de 64KB é verificado na gravação do evento, e o erro desfaz a mudança de status | Erro acima de 64KB ([09:24] Larissa) e rollback se a outbox falhar ([09:40] Bruno) |
+| DEF-14 | Secret com 64 caracteres hexadecimais e assinatura no formato `sha256=<hmac>`, em hexadecimal | HMAC-SHA256 em `X-Signature` ([09:20] Sofia) |
+| DEF-15 | Resposta do cliente truncada no limite da coluna `TEXT` | Histórico com a resposta recebida ([09:34] Marcos) |
 
 ## 4. Modelo de dados
 

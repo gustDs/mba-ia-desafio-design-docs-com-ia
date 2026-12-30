@@ -2,7 +2,7 @@
 
 Mapeia os itens registrados nos documentos à sua origem na transcrição (`TRANSCRICAO.md`) ou no código. Quando um item tem mais de uma origem, a tabela traz a principal, e as demais estão citadas no próprio documento.
 
-**Total:** 226 itens, sendo 195 da transcrição (86%) e 31 do código (14%).
+**Total:** 232 itens, sendo 201 da transcrição (87%) e 31 do código (13%).
 
 | ID | Documento | Tipo | Conteúdo (resumo) | Fonte | Localização |
 |---|---|---|---|---|---|
@@ -92,6 +92,12 @@ Mapeia os itens registrados nos documentos à sua origem na transcrição (`TRAN
 | FDD-DEF-07 | docs/FDD.md | Definição de Implementação | Lote de 10 eventos, processados em sequência | TRANSCRICAO | [09:08] Diego |
 | FDD-DEF-08 | docs/FDD.md | Definição de Implementação | customerId no body do cadastro e na query da listagem | TRANSCRICAO | [09:32] Larissa |
 | FDD-DEF-09 | docs/FDD.md | Definição de Implementação | Secret devolvida apenas na criação e na rotação | TRANSCRICAO | [09:31] Marcos |
+| FDD-DEF-10 | docs/FDD.md | Definição de Implementação | Remover um webhook apaga também seus eventos pendentes, o histórico e os registros de DLQ | TRANSCRICAO | [09:33] Bruno |
+| FDD-DEF-11 | docs/FDD.md | Definição de Implementação | Desativar um webhook impede novos eventos, mas não cancela os que já estão na outbox | TRANSCRICAO | [09:34] Bruno |
+| FDD-DEF-12 | docs/FDD.md | Definição de Implementação | Cada registro da DLQ só pode ser reprocessado uma vez e permanece na tabela depois disso | TRANSCRICAO | [09:18] Diego |
+| FDD-DEF-13 | docs/FDD.md | Definição de Implementação | O limite de 64KB é verificado na gravação do evento, e o erro desfaz a mudança de status | TRANSCRICAO | [09:24] Larissa |
+| FDD-DEF-14 | docs/FDD.md | Definição de Implementação | Secret com 64 caracteres hexadecimais e assinatura no formato `sha256=<hmac>`, em hexadecimal | TRANSCRICAO | [09:20] Sofia |
+| FDD-DEF-15 | docs/FDD.md | Definição de Implementação | Resposta do cliente truncada no limite da coluna `TEXT` | TRANSCRICAO | [09:34] Marcos |
 | FDD-DADOS-01 | docs/FDD.md | Definição de Implementação | Configuração guarda URL, secret, customer_id e estado ativo | TRANSCRICAO | [09:21] Bruno |
 | FDD-DADOS-02 | docs/FDD.md | Definição de Implementação | Status da outbox e índices em status e created_at | TRANSCRICAO | [09:08] Diego |
 | FDD-DADOS-03 | docs/FDD.md | Definição de Implementação | Payload gravado já renderizado | TRANSCRICAO | [09:52] Larissa |
@@ -237,4 +243,4 @@ Mapeia os itens registrados nos documentos à sua origem na transcrição (`TRAN
 
 A prioridade dos requisitos funcionais e a probabilidade dos riscos, no PRD, não vieram da reunião nem do código e, por isso, não têm linha na tabela. Ambas estão identificadas no próprio documento como proposta ou avaliação do autor.
 
-As definições `FDD-DEF-01` a `FDD-DEF-09` completam lacunas da reunião. A localização indica a fala que motivou cada uma, e não uma decisão literal do time.
+As definições `FDD-DEF-01` a `FDD-DEF-15` completam lacunas da reunião. A localização indica a fala que motivou cada uma, e não uma decisão literal do time.

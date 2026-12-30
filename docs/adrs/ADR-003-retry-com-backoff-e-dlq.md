@@ -40,7 +40,7 @@ Descartada. O evento ficaria pendurado para sempre se o cliente deixasse de exis
 
 ### Marcar como "failed" na própria outbox
 
-Levantada por Larissa ([09:17]) e descartada em favor da tabela separada, que mantém mais limpa a leitura da outbox e preserva a evidência para debug e reprocessamento ([09:18] Diego).
+Levantada por Larissa ([09:17]) e descartada em favor da tabela separada, que mantém mais limpa a leitura da outbox e preserva a evidência para debug e reprocessamento ([09:18] Diego). O status "falhou" previsto para a outbox ([09:08] Diego) indica apenas um evento com reenvio agendado, e não uma falha permanente.
 
 ## Consequências
 
